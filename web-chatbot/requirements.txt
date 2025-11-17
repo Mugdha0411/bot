@@ -1,0 +1,25 @@
+flask
+python-dotenv
+requests
+python - <<'PY'
+
+import pathlib
+
+p = pathlib.Path('requirements.txt')
+
+txt = p.read_text() if p.exists() else ''
+
+lines = [l.strip() for l in txt.splitlines() if l.strip()]
+
+if 'requests' not in lines:
+
+    new_txt = txt + ('' if txt.endswith('\n') or txt == '' else '\n') + 'requests\n'
+
+    p.write_text(new_txt)
+
+    print('Added requests to requirements.txt')
+
+else:
+     print('requests already in requirements.txt')
+
+PY

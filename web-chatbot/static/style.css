@@ -1,0 +1,138 @@
+/* --- 1. Global Styles & Variables --- */
+:root {
+    --primary-color: #007bff;
+    --background-color: #f4f7f6;
+    --container-bg: #ffffff;
+    --header-bg: #f8f9fa;
+    --border-color: #e0e0e0;
+    --bot-message-bg: #f1f1f1;
+    --user-message-bg: #007bff;
+    --text-color: #333;
+    --text-light: #ffffff;
+    --sidebar-bg: #202123;
+    --sidebar-text: #f0f0f0;
+    --sidebar-hover: #343541;
+    --sidebar-width: 260px; /* NEW: Variable for width */
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--background-color);
+    margin: 0;
+    height: 100vh;
+    color: var(--text-color);
+    overflow: hidden; /* Prevent body scroll */
+}
+
+/* --- 2. NEW: App Container --- */
+#app-container {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* --- 3. NEW: History Sidebar  --- */
+#history-sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--sidebar-bg);
+    color: var(--sidebar-text);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    flex-shrink: 0; /* Prevent sidebar from shrinking */
+
+    /* NEW Collapsible Logic */
+    margin-left: calc(-1 * var(--sidebar-width)); /* Hide by default */
+    transition: margin-left 0.3s ease-in-out;
+}
+
+/* This class is added by JS to show the sidebar */
+#app-container.sidebar-open #history-sidebar {
+    margin-left: 0;
+}
+
+/* --- 5. Chat Container (Full Width) --- */
+.chat-container {
+    height: 100vh; /* Full height */
+    flex: 1; /* This is the fix! */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* --- 6. Chat Header (With Toggle Button) --- */
+.chat-header {
+    padding: 16px 24px;
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between; /* Use space-between */
+    align-items: center;
+    flex-shrink: 0;
+}
+.chat-header h1 { margin: 0; font-size: 1.5rem; text-align: center; }
+.chat-header p { margin: 4px 0 0; font-size: 0.9rem; color: #555; text-align: center; }
+.header-spacer { width: 40px; } /* Spacer to balance the toggle button */
+
+#historyToggleBtn {
+    background: transparent;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#historyToggleBtn:hover {
+    background-color: #f0f0f0;
+}
+
+/* --- History List (Unchanged) --- */
+#history-header { padding: 16px; border-bottom: 1px solid #444; display: flex; justify-content: space-between; align-items: center; }
+#history-header h2 { margin: 0; font-size: 1.2rem; }
+#newChatBtn { background: transparent; border: 1px solid #777; color: var(--sidebar-text); padding: 6px 10px; border-radius: 8px; font-size: 0.9rem; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: background-color 0.2s; }
+#newChatBtn:hover { background-color: var(--sidebar-hover); }
+#history-list { flex: 1; list-style: none; padding: 8px; margin: 0; overflow-y: auto; }
+#history-list li { padding: 12px 16px; border-radius: 8px; cursor: pointer; font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: background-color 0.2s; }
+#history-list li:hover { background-color: var(--sidebar-hover); }
+#history-list li.active { background-color: var(--primary-color); color: var(--text-light); font-weight: 500; }
+#history-list li.no-history { font-style: italic; color: #888; cursor: default; }
+
+/* --- Chat Messages (Unchanged) --- */
+.chat-messages { flex: 1; padding: 24px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
+.message { max-width: 80%; border-radius: 18px; word-wrap: break-word; }
+.message p { margin: 0; padding: 12px 18px; line-height: 1.5; white-space: pre-wrap; }
+.bot-message { background-color: var(--bot-message-bg); color: var(--text-color); align-self: flex-start; border-bottom-left-radius: 4px; }
+.user-message { background-color: var(--user-message-bg); color: var(--text-light); align-self: flex-end; border-bottom-right-radius: 4px; }
+.message p.error { color: #D8000C; background-color: #FFD2D2; border-radius: 18px; }
+
+/* --- Chat Input (Unchanged) --- */
+.chat-input-area { display: flex; padding: 16px 24px; border-top: 1px solid var(--border-color); background: var(--header-bg); flex-shrink: 0; }
+#userInput { flex: 1; padding: 12px 18px; border: 1px solid #ccc; border-radius: 24px; font-size: 1rem; resize: none; }
+#userInput:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 2px rgba(0,123,255,0.2); }
+#sendBtn { background-color: var(--primary-color); border: none; border-radius: 50%; width: 48px; height: 48px; margin-left: 12px; cursor: pointer; color: white; display: flex; align-items: center; justify-content: center; transition: background-color 0.2s; }
+#sendBtn:hover { background-color: #0056b3; }
+#sendBtn:disabled { background-color: #a0a0a0; cursor: not-allowed; }
+
+/* --- Code Formatting (Unchanged) --- */
+pre { background-color: #1e1e1e; color: #d4d4d4; padding: 16px; border-radius: 8px; overflow-x: auto; font-family: "Courier New", Courier, monospace; font-size: 0.9rem; }
+code { font-family: "Courier New", Courier, monospace; }
+/* --- 9. NEW: Header Logo Styles --- */
+.chat-title-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+}
+
+/* Override the center-align from the old header */
+.chat-header .chat-title-group h1,
+.chat-header .chat-title-group p {
+    text-align: left;
+}

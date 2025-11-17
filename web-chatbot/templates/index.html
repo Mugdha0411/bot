@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebDevBot - Web Developer Chatbot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div id="app-container">
+        
+        <div id="history-sidebar">
+            <div id="history-header">
+                <h2>Chat History</h2>
+                <button id="newChatBtn" title="Start a new chat">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 5v14"></path><path d="M5 12h14"></path>
+                    </svg>
+                    New Chat
+                </button>
+            </div>
+            <ul id="history-list">
+                </ul>
+        </div>
+
+        <div class="chat-container">
+            <div class="chat-header">
+                
+                <button id="historyToggleBtn" title="Toggle Chat History">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+
+                <div class="chat-title-group">
+    <img src="{{ url_for('static', filename='logo.png') }}" alt="WebDevBot Logo" class="header-logo">
+    <div>
+        <h1>WebDevBot</h1>
+        <p>Expert Web Developer Assistant </p>
+    </div>
+</div>
+                
+                <div class="header-spacer"></div>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+                </div>
+            
+            <div class="chat-input-area">
+                <input 
+                    type="text" 
+                    id="userInput" 
+                    placeholder="Ask WebDevBot" 
+                    autocomplete="off"
+                >
+                <button id="sendBtn" title="Send message">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        
+    </div>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
